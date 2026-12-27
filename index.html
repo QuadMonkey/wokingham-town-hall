@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wokingham Town Hall · Exterior study</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header>
+<svg width="36" height="60" viewBox="0 0 36 60" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M18 1v7m-4-4h8M9 32l9-24 9 24m-12-6 3-18 3 18M9 53V32l9-6 9 6v21M5 56h26M1 53h34M7 45h22m-16 0v8m10-8v8"/>
+<circle cx="18" cy="36" r="6"/><path d="M18 32v4l3 1"/>
+</svg>
+<div><h1>Wokingham Town Hall</h1><p>Berkshire &nbsp; · &nbsp; 1860</p></div>
+</header>
+<button id="help" aria-label="Show controls" title="Controls">?</button>
+<footer>
+<nav aria-label="Viewpoints">
+<button id="previous" aria-label="Previous view">‹</button>
+<div><p id="index"></p><span id="view" aria-live="polite"></span></div>
+<button id="next" aria-label="Next view">›</button>
+</nav>
+<button id="start" disabled><svg width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="12" cy="3" r="1.7"/><path d="M4 12l2-4 5-1 3 5 3 1M11 7l-2 7 4 3 1 5M9 14l-2 5-4 2"/></svg><span>Loading…</span></button>
+<div id="bearing"><b>N</b><svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 1L21 33L12 25L3 33Z" fill="currentColor"/><path d="M12 4L19 29L12 23Z" fill="#fff"/></svg></div>
+</footer>
+<div id="stick" aria-hidden="true"><i></i></div>
+<button id="leave" aria-label="Stop walking">×</button>
+<div class="tip touch">Left thumb &nbsp; Walk &nbsp; · &nbsp; Right thumb &nbsp; Look</div>
+<div class="tip mouse">W A S D &nbsp; Move &nbsp; · &nbsp; Mouse &nbsp; Look &nbsp; · &nbsp; R &nbsp; Reset &nbsp; · &nbsp; Esc &nbsp; Pause</div>
+<dialog aria-labelledby="title"><h2 id="title">Explore the exterior</h2>
+<p>Choose a view using the arrows, then start walking. The doors are closed during this architectural study.</p>
+<dl class="touch"><dt>Left thumb</dt><dd>Drag to walk</dd><dt>Right thumb</dt><dd>Drag to look</dd><dt>×</dt><dd>Stop walking</dd></dl>
+<dl class="mouse"><dt>W A S D</dt><dd>Walk</dd><dt>Mouse or arrow keys</dt><dd>Look around</dd><dt>R</dt><dd>Reset position</dd><dt>Escape</dt><dd>Pause</dd></dl>
+<p>You can walk up to 15 metres from the walls.</p>
+<p class="mouse">If mouse capture is unavailable, drag to look around.</p>
+<form method="dialog"><button>Close</button></form></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
