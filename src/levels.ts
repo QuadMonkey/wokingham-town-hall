@@ -85,7 +85,7 @@ export const terrainBounds = {
 
 export function sampleTerrain(x: number, z: number): number {
   const gridX = x + 481210 - FIRST_EASTING_M;
-  const gridZ = 168560 - z - FIRST_NORTHING_M;
+  const gridZ = FIRST_NORTHING_M - (168560 - z);        // rows run north to south
   const column = Math.floor(gridX);
   const row = Math.floor(gridZ);
   const tx = gridX - column;

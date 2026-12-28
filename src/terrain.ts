@@ -5,7 +5,7 @@ import { bakedOnly, lightMap, noiseGLSL } from './materials';
 import light from './light.json';
 
 // The sky is drawn this much brighter than its file; the haze on the ground has to match.
-export const SKY_GAIN = 1.25;
+export const SKY_GAIN = 1.7;
 
 export function groundY(x: number, z: number): number {
   return sampleTerrain(x, z);
@@ -28,8 +28,8 @@ const pavingGLSL = `
   // joints thinner than a pixel fade by the share of it they cover
   float hallJoint = (1. - smoothstep(.004, .004 + hallPx, hallE)) * min(1., .012 / hallPx);
   float hallTone = mix(hallHash(hallId), .5, hallFar);
-  vec3 hallC = mix(vec3(.265, .222, .16), vec3(.375, .322, .235), hallTone);
-  if (hallSetts > .5) hallC = mix(vec3(.3, .235, .165), vec3(.36, .285, .2), hallTone);
+  vec3 hallC = mix(vec3(.1, .102, .1), vec3(.165, .167, .162), hallTone);
+  if (hallSetts > .5) hallC = mix(vec3(.115, .112, .106), vec3(.155, .15, .142), hallTone);
   hallC *= 1. + .12 * (hallNoise(vec3(hallP * 90., 1.)) - .5) * (1. - hallFar);
   hallC *= .97 + .06 * hallFbm(vec3(hallP * .23, 4.));
   diffuseColor.rgb = mix(hallC, hallC * .45, hallJoint);

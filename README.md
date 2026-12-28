@@ -16,7 +16,7 @@ The Victorians got their money's worth. Under one roof it held markets, an assem
 
 | | |
 |---|---|
-| ![The north-east corner, with its turret, balcony and red phone box](images/east.jpg) | ![The curved courtyard wall, with its brick lattice and green doors](images/courtyard.jpg) |
+| ![The north-east corner, with its turret, balcony and red phone box](images/east.jpg) | ![The curved courtyard wall, with its brick lattice and pointed doors](images/courtyard.jpg) |
 | **The north-east corner**, with its turret, balcony and red phone box | **The courtyard**, wrapped in a curved wall of patterned brick |
 | ![The slate roof, turrets and clock tower from above](images/roof.jpg) | ![Looking along the four pointed arches](images/arches.jpg) |
 | **The roof**, which most people never get to see | **The arches**, once open to the market |
@@ -46,7 +46,7 @@ You can walk up to 15 metres from the walls. The doors are shut, for now.
 
 ## How it was made
 
-The building was modelled from measured drawings and checked against photographs, down to the ladders on the turrets. It runs on [Three.js](https://threejs.org), and every picture on this page comes from the model.
+Measured drawings give the sizes, and photographs taken by QuadMonkey in December 2026 give the look, down to the ladders on the turrets. The brick faces, notices and shop sign are straightened pieces of those photos. It runs on [Three.js](https://threejs.org), and every picture on this page comes from the model.
 
 <details>
 <summary>Run it on your own computer</summary>

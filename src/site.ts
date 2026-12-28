@@ -3,6 +3,9 @@
 export const ring: [number,number][] = [
   [-9.792,-11.499],
   [-7.014,-13.028],
+  // round the drinking fountain: the walker keeps 1.1 m off this line, so stops about 0.3 m short of the trough
+  [-5.652,-12.889],
+  [-5.133,-12.707],
   [-3.770,-11.890],
   [-3.453,-12.822],
   [-2.334,-12.431],

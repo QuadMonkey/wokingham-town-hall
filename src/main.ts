@@ -8,6 +8,7 @@ import light from './light.json'
 import { createGround, groundY, SKY_GAIN } from './terrain'
 import { move } from './walk'
 import { distanceToHall } from './site'
+const EYE=1.5
 
 const byId=(id:string)=>document.getElementById(id)!
 const start=byId('start') as HTMLButtonElement
@@ -36,13 +37,14 @@ const facing=new T.Vector3(),toSun=new T.Vector3()
 function render(){
   camera.getWorldDirection(facing).setY(0).normalize()
   toSun.copy(sun.position).setY(0).normalize()
-  renderer.toneMappingExposure=clouded?.95:.82
+  renderer.toneMappingExposure=clouded?.95:.56
   // close to the walls the brickwork fills the frame, so meter for it
-  renderer.toneMappingExposure*=1+.45*(1-T.MathUtils.smoothstep(Math.hypot(distanceToHall(camera.position.x,camera.position.z),camera.position.y-1.6),4,14))
-  renderer.toneMappingExposure*=1+1.3*Math.max(0,facing.dot(toSun))*(clouded?.6:1)
+  renderer.toneMappingExposure*=1+(clouded?.45:.2)*(1-T.MathUtils.smoothstep(Math.hypot(distanceToHall(camera.position.x,camera.position.z),camera.position.y-1.6),4,14))
+  renderer.toneMappingExposure*=1+1.25*Math.max(0,facing.dot(toSun))*(clouded?.6:1)
+  if(drafted)renderer.toneMappingExposure=clouded?.9:1
   renderer.render(scene,camera)
 }
-let clouded=false
+let clouded=false,drafted=false
 function fitShadow(object:T.Object3D){
   const box=new T.Box3().setFromObject(object)
   const view=new T.Matrix4().lookAt(sun.position,new T.Vector3(),new T.Vector3(0,1,0)).setPosition(sun.position).invert()
@@ -73,7 +75,7 @@ function aim(reset=false){
   if(walking){
     if(reset){
       const [x,z]=spawn
-      camera.position.set(x,groundY(x,z)+1.65,z)
+      camera.position.set(x,groundY(x,z)+EYE,z)
       camera.lookAt(0,6,0)
     }
     // tall phone screens need a taller view to see enough either side
@@ -186,13 +188,13 @@ function frame(time:number){
     look(axis('ArrowRight','ArrowLeft')*dt*1.4,axis('ArrowDown','ArrowUp')*dt*1.4)
     const forward=axis('KeyW','KeyS')+push.forward,right=axis('KeyD','KeyA')+push.right
     const sin=Math.sin(camera.rotation.y),cos=Math.cos(camera.rotation.y)
-    const v=3.5*Math.min(.2,elapsed)/Math.max(1,Math.hypot(forward,right))
+    const v=5*Math.min(.2,elapsed)/Math.max(1,Math.hypot(forward,right))
     const {x,z}=camera.position
     const dx=(right*cos-forward*sin)*v,dz=(-right*sin-forward*cos)*v
     const dist=distanceToHall(x,z)
     const ease=dist>13.5&&distanceToHall(x+dx,z+dz)>dist?Math.max(.12,(15-dist)/1.5):1
     const [nx,nz]=move(x,z,dx*ease,dz*ease)
-    camera.position.set(nx,groundY(nx,nz)+1.65,nz)
+    camera.position.set(nx,groundY(nx,nz)+EYE,nz)
   }
   if(ready&&dirty){render();dirty=false}
   requestAnimationFrame(frame)
@@ -215,7 +217,7 @@ async function load(){
     const name=(o.material as T.Material).name
     o.castShadow=o.receiveShadow=true
     if(name==='glass')paneAttribute(o.geometry)
-    else metreUVs(o.geometry)
+    else if(name!=='sign'&&name!=='plaque')metreUVs(o.geometry,['darkbrick','terracotta','buff','voussoir'].includes(name),/brick$|terracotta|buff|voussoir/.test(name)&&name!=='roofbrick')
     o.material=materials[name]??o.material
   })
   scene.add(hall)
@@ -232,7 +234,9 @@ if(import.meta.env.DEV)Object.assign(window,{
   // Used to take comparison captures from the development server only.
   // Plain sky light instead of the baked map, for checking geometry before a bake.
   hallDraft(){
-    scene.add(new T.HemisphereLight(0xe4ecf6,0x9a8b78,2.4))
+    scene.add(new T.HemisphereLight(0xe4ecf6,0x9a8b78,2.7))
+    sun.intensity*=.7
+    drafted=true
     scene.traverse(o=>{
       if(!(o instanceof T.Mesh)||!o.material.lightMap)return
       o.material.lightMap=null

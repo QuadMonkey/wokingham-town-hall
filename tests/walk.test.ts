@@ -3,6 +3,8 @@ import test from 'node:test'
 import { distanceToHall, ring } from '../src/site.ts'
 import { move } from '../src/walk.ts'
 
+const BOX = [[11.97, -6.74], [12.28, -7.63], [12.86, -6.44], [13.17, -7.33]]     // corners, printed by build_hall.py
+
 test('keeps an inward and outward circuit inside the walkable band', () => {
   let area = 0
   for (let i = 0; i < ring.length; i++) {
@@ -49,5 +51,20 @@ test('walks a full 7 m offset circuit and returns to the starting point', () => 
 })
 
 test('the telephone box is inside the collision outline', () => {
-  assert.ok(distanceToHall(13.29, -7.17) < -.3)
+  for (const [x, z] of BOX) assert.ok(distanceToHall(x, z) < 0)
+})
+
+test('walking at the drinking fountain stops short of it from any side', () => {
+  // wall normal and viewer's right in map metres; u across from the niche's middle, o out from the wall
+  const at = (u: number, o: number) => [-5.56 - .944 * u + .331 * (o - .1), -12.624 - .331 * u - .944 * (o - .1)]
+  for (let u = -2; u <= 2; u += .25) for (const aim of [-.45, 0, .5]) {
+    const [sx, sz] = at(u, 4), [tx, tz] = at(aim, .2)
+    let x = sx, z = sz
+    for (let i = 0; i < 80; i++) {
+      ;[x, z] = move(x, z, (tx - sx) / 40, (tz - sz) / 40)
+      const du = (x + 5.56) * -.944 + (z + 12.624) * -.331, o = (x + 5.56) * .331 + (z + 12.624) * -.944 + .1
+      const gap = Math.hypot(Math.max(0, -.51 - du, du - .56), Math.max(0, o - 1.11))
+      assert.ok(gap > .15, `inside the fountain at u ${du.toFixed(2)} o ${o.toFixed(2)}`)
+    }
+  }
 })

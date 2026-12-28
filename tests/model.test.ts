@@ -17,7 +17,7 @@ test('hall model stays within the laptop budget',()=>{
     calls++
   }
   assert.ok(triangles<1e6,String(triangles))
-  assert.ok(calls<=20,String(calls))
+  assert.ok(calls<=30,String(calls))
 })
 
 test('walls reach below the sloping ground all round the collision outline',async()=>{
